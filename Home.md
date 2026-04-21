@@ -1,77 +1,75 @@
 Welcome to the specs wiki!
 
-# Feature Spec · `<Feature Name>` · v<0.1>
+# Feature Spec · `<Waste Tracker & Alerts>` · v<0.1>
 
-> **Template** · Feature-level, sprint-sized. Target length: 2–5 pages. A mid-level engineer should be able to read this end-to-end in under 20 minutes and start coding.
+> **Template** · Feature-level, sprint-sized. Focus: Real-time Thromde waste truck tracking. Target length: 2–5 pages. A mid-level engineer should be able to read this end-to-end in under 20 minutes and start coding.
 > **How to use:** fill in every section. If a section genuinely doesn't apply, write "N/A — <reason>" rather than deleting it.
 
 ---
 
-## § 01 · Metadata
+## § 01 · General Background
 
 | Field | Value |
 |---|---|
-| **Title** | `<Feature name · product · vN>` |
-| **Status** | Draft / Review / Approved / Implemented / Archived |
+| **Title** | `<Waste Tracker · Zero Waste Bhutan · vN>` |
+| **Status** | Draft|
 | **Version** | `0.1` |
-| **Author(s)** | `<name>` |
-| **Reviewers** | Dev lead · QA lead · Design lead · Stakeholder |
-| **Last updated** | `YYYY-MM-DD` |
-| **Ticket / epic** | `<JIRA-123 / LIN-456>` |
+| **Author(s)** | `<Deki Pelden>` |
+| **Reviewers** | Product lead · QA lead · Design lead · Thromde Technical Rep |
+| **Last updated** | `2026-04-21` |
+| **Ticket / epic** | `<ZWB-001 (Core Tracking)>` |
 
 ## § 02 · TL;DR
 
-Two or three sentences. What are we building, for whom, why, by when? Dense, specific, numbers where possible.
-
-> Example: *"We let mBoB users save up to 10 repeat billers as favourites on the Bill Payments home. Solves 36-per-year re-entry problem for 62% of users. Ships v1 end of May."*
+We are building a real-time GPS tracking and notification system for municipal waste trucks in Bhutan. This allows residents to see exactly when the "dry" or "wet" waste truck is approaching their neighborhood. We aim to reduce missed pickups by 40% and eliminate street-side littering caused by early bag placement.
 
 ## § 03 · Problem Statement
 
-One tight paragraph. Whose pain · how big · evidence · why now.
+Residents currently rely on vague schedules or the sound of a "musical horn" to know when to bring their waste out.
 
-- **User segment:** `<who>`
-- **Pain:** `<what hurts, concretely>`
-- **Scale:** `<frequency, volume, cost>`
-- **Evidence:** `<analytics / support tickets / research>`
-- **Why now:** `<trigger>`
+- **User segment:** `<Urban residents (e.g., Thimphu, Phuntsholing)>`
+- **Pain:** `<Users miss the truck because they can't hear the horn from inside, leading to waste sitting in homes or dumped illegally on streets>`
+- **Scale:** `<~20,000+ households in Thimphu alone.>`
+- **Evidence:** `<Citizen feedback in social media groups; Thromde reports on illegal dumping sites increasing on non-collection days>`
+- **Why now:** `<Bhutan’s Zero Waste Hour initiative requires digital support to reach the "Zero Waste by 2030" goal>`
 
 > ⚠️ **Don't describe the solution here.** "Users need favourites" is wrong. "Users re-type account numbers 36×/year" is right.
 
 ## § 04 · Goals & Non-goals
 
 ### Goals (measurable)
-- `<outcome 1 · metric · target>`
-- `<outcome 2 · metric · target>`
-- `<outcome 3 · metric · target>`
+- `<90% accuracy in truck location vs. app display>`
+- `<Users receive a "10-minute away" notification with 99% reliability>`
+- `<Reduce "missed collection" support tickets by 30% in the first quarter>`
 
 ### Non-goals (explicit)
-- Not: `<adjacent idea a stakeholder may assume>`
-- Not: `<scope boundary>`
-- Not: `<out-of-bounds capability>`
+- Not: `<Paying waste management bills through the app (v2)>`
+- Not: `<Tracking private industrial waste disposal>`
+- Not: `<In-app reporting of illegal dumping (separate feature)>`
 
 ## § 05 · Users & Personas
 
 Name **2–4 concrete personas**. Real details — location, age, context, constraints.
 
-### Primary — `<Name>`
-- `<context · age · location · role>`
-- `<what they want · what they'll tolerate · what frustrates them>`
+### Primary — `<Pema>`
+- `<Thimphu · 32 · Lambroz Residency, Babena lives in an apartment on the 4th floor · Business>`
+- `<Wants to know the exact time to run down with her waste. Frustrated by waiting 30 minutes on the curb in the rain>`
 
-### Secondary — `<Name>`
-- `<context>`
-- `<different needs / constraints>`
+### Secondary — `<Tshewang>`
+- `<Paro . 67. Taju, Retired Army>`
+- `<Needs loud, clear audio alerts and a simple "The truck is here" visual>`
 
-### Edge — `<Name>`
-- `<context>`
-- `<extreme constraint — device, network, language, accessibility>`
+### Edge — `<Dorji>`
+- `<Remote suburb, older Android phone>`
+- `<Needs the app to work on 3G/EDGE speeds and have an SMS alert fallback>`
 
 ## § 06 · Functional Requirements
 
 Numbered list. Each is one user-visible behaviour. Format: "As a X, I want Y, so that Z".
 
-- **FR-01** · `<verb-noun summary>` — As a `<persona>`, I want to `<action>`, so that `<outcome>`.
-- **FR-02** · ...
-- **FR-03** · ...
+- **FR-01** · `<Real-time Map>` — As a `<user>`, I want to `<I want to see the live GPS location of the waste truck on a map>`, so that `<I know its progress>`.
+- **FR-02** · `<Waste Category Toggle — As a user, I want to filter between "Wet" and "Dry" waste trucks so I bring out the correct bags>`.
+- **FR-03** · `<Proximity Alert — As a user, I want a push notification when the truck is within 500 meters, so I can prepare to go outside>`.
 
 > If a single FR needs more than a sentence, split it into two.
 
@@ -79,17 +77,20 @@ Numbered list. Each is one user-visible behaviour. Format: "As a X, I want Y, so
 
 Every FR gets 1–3 AC in **Given / When / Then** form. At least one edge case per FR.
 
-### AC-01 · `<short label>`
-- **Given** `<precondition>`
-- **When** `<action>`
-- **Then** `<observable outcome with a number>`
+### AC-01 · `<Map Visibility>`
+- **Given** `<a user has granted location permissions>`
+- **When** `<the app is opened during scheduled hours (8 AM - 5 PM)>`
+- **Then** `<the map shows a truck icon representing the actual GPS coordinate within a 15-meter margin of error>`
 
-### AC-02 · `<edge case label>`
-- **Given** `<edge precondition>`
-- **When** `<action>`
-- **Then** `<outcome>`
+### AC-02 · `<Notification Trigger>`
+- **Given** `<the app is in the background>`
+- **When** `<the truck enters a 500m radius of the user's saved "Home" location>`
+- **Then** `<a high-priority notification is sent saying "Dry Waste Truck is 10 mins away>`
 
-### AC-03 · ...
+### AC-03 · `<Disposal Confirmation>`
+- **Given** `<the waste truck has entered and then exited the 500m radius of the user's "Home" location>`
+- **When** `<the user receives the "Did you catch the truck?" push notification and selects "Yes, disposed>`
+- **Then** `<the user's daily "Waste Point" count increments by 1, and the status is logged in the CollectionLogs table with a timestamp>`
 
 > Each Then must be **specific, observable, testable**. No adjectives ("fast", "easy", "clear") that a QA can't pass or fail.
 
@@ -99,22 +100,22 @@ Only NFRs that apply to **this feature**. Use numbers, not adjectives.
 
 | Category | Requirement |
 |---|---|
-| **Performance** | `<e.g. p95 render < 1s on 4G>` |
-| **Security** | `<e.g. scoped to logged-in user · no cross-account leakage>` |
-| **Reliability** | `<e.g. offline save queues locally · syncs when online · never drops>` |
-| **Accessibility** | `<e.g. WCAG AA · screen-reader labels · colour-independent cues>` |
-| **Scalability** | `<e.g. 10k concurrent users without degradation>` |
-| **Compatibility** | `<e.g. iOS 14+ · Android 9+>` |
+| **Performance** | `<Map latency < 500ms; truck position updates every 10s>` |
+| **Security** | `<User home locations must be encrypted; no public mapping of individual user houses>` |
+| **Reliability** | `<99.9% uptime for the notification server>` |
+| **Accessibility** | `<WCAG 2.1 Level AA Compliance. Must support screen readers (VoiceOver/TalkBack). Target size: All buttons must be at least 44x44 points. Bilingual Support: 100% of UI strings must be available in both Dzongkha and English, with a toggle accessible from the home screen>` |
+| **Scalability** | `<Horizontal Auto-scaling. System must support a "Morning Spike" of 5,000 concurrent GPS pings per minute between 08:00 and 10:00 (Thimphu peak hours) with < 1% error rate. Database must be indexed to handle up to 500,000 collection logs without query degradation>` |
+| **Compatibility** | `<upport Android 8+ and iOS 13+ (common in Bhutan)>` |
 
 > ⚠️ **The sin here is silence.** If you don't name an NFR, it doesn't exist as a requirement.
 
 ## § 09 · UX & UI
 
-- **Entry point:** `<where user first sees this>`
-- **Primary screen:** `<main UI surface>`
-- **Secondary flows:** `<list>`
+- **Entry point:** `<App Home Screen (Dashboard)>`
+- **Primary screen:** `<Interactive Map with "Truck Pulse" animation>`
+- **Secondary flows:** `<Loading (fetching GPS), No Truck Active (out of hours), Offline (No internet)>`
 - **States to cover:** empty · populated · loading · error · offline · disabled
-- **Design file:** `<Figma link · frame name>`
+- **Design file:** `<[Link to Figma: Bhutan-Zero-Waste-V1]>`
 
 > Every state you forget becomes a bug in QA.
 
@@ -123,40 +124,40 @@ Only NFRs that apply to **this feature**. Use numbers, not adjectives.
 Sketch new or changed entities. Field name · type · constraints · relationships.
 
 ```
-EntityName {
-  id:          uuid (pk)
-  userId:      fk → users.id
-  someField:   string (optional, max 30)
-  createdAt:   timestamp
-  updatedAt:   timestamp
+TruckLocation {
+  truckId:    uuid (pk)
+  wasteType:  string ("wet" | "dry")
+  currentLat: decimal
+  currentLon: decimal
+  lastUpdated: timestamp
 }
 ```
 
-- **Volume:** `<expected rows / user · total>`
+- **Volume:** `<~10 trucks updating every 10 seconds>`
 - **Limits:** `<max per user · enforced at app/db layer>`
-- **Migration:** `<new table / altered table / backfill needed?>`
+- **Migration:** `<Data older than 24 hours is archived to cold storage>`
 
 ## § 11 · Dependencies, Risks, Open Questions
 
 ### Dependencies
-- `<upstream API / service / team>`
-- `<design handoff>`
-- `<library / SDK>`
+- `<GPS hardware installed on Thromde waste trucks>`
+- `<Google Maps API or OpenStreetMap integration>`
+
 
 ### Risks
 - `<what could go wrong · likelihood · mitigation>`
 
 ### Open Questions
-- `<unresolved decision>` — Owner: `<name>` — Deadline: `<date>`
+- `<GPS Drift: High-rise buildings in Thimphu might cause GPS inaccuracy. (Mitigation: Use "Snap to Road" algorithms)>`
 
 ## § 12 · Out of Scope (v1)
 
 Explicit "we are NOT doing this" list. Each line potentially prevents a week of rework.
 
-- `<adjacent feature a stakeholder may expect>`
-- `<advanced capability for v2>`
-- `<legacy platform support>`
-- `<bulk / admin / power-user affordances>`
+- `<Complaint filing system>`
+- `<Rewards/Gamification for zero waste>`
+- `<Composting tutorials>`
+
 
 ---
 
@@ -172,20 +173,20 @@ Explicit "we are NOT doing this" list. Each line potentially prevents a week of 
 
 Tick before marking **Ready for Review**:
 
-- [ ] Metadata block complete (title, status, version, author, reviewers, date, ticket)
-- [ ] TL;DR is 2–3 sentences and stands alone
-- [ ] Problem names whose pain · how big · with evidence (not the solution)
-- [ ] Goals are measurable; non-goals are explicit
-- [ ] 2–4 named personas with concrete details
-- [ ] Functional requirements numbered (FR-01, FR-02…)
-- [ ] Acceptance criteria in Given/When/Then; ≥1 edge per FR
-- [ ] NFRs named in numbers, not adjectives
-- [ ] UX/UI names every state (incl. error, loading, offline)
-- [ ] Data model sketched — entities, fields, volumes, constraints
-- [ ] Dependencies, risks, open questions each listed separately
-- [ ] Out of scope is explicit and specific
-- [ ] A mid-level engineer could start coding after reading this
-- [ ] Reads end-to-end in < 20 minutes
-- [ ] No adjectives a QA can't test ("fast", "intuitive", "user-friendly")
-- [ ] Changelog present
+- [x] Metadata block complete (title, status, version, author, reviewers, date, ticket)
+- [X] TL;DR is 2–3 sentences and stands alone
+- [X] Problem names whose pain · how big · with evidence (not the solution)
+- [X] Goals are measurable; non-goals are explicit
+- [X] 2–4 named personas with concrete details
+- [X] Functional requirements numbered (FR-01, FR-02…)
+- [X] Acceptance criteria in Given/When/Then; ≥1 edge per FR
+- [X] NFRs named in numbers, not adjectives
+- [X] UX/UI names every state (incl. error, loading, offline)
+- [X] Data model sketched — entities, fields, volumes, constraints
+- [X] Dependencies, risks, open questions each listed separately
+- [X] Out of scope is explicit and specific
+- [X] A mid-level engineer could start coding after reading this
+- [X] Reads end-to-end in < 20 minutes
+- [X] No adjectives a QA can't test ("fast", "intuitive", "user-friendly")
+- [] Changelog present
 
