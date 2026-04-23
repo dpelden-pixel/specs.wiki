@@ -25,6 +25,7 @@ Context: Thimphu Thromde Environment Section Digital Transformation.
 ## § 02 · TL;DR
 
 A dual-access portal (Resident/Official) synchronizes waste collection in Thimphu. Residents receive real-time proximity alerts for waste trucks based on their zone (e.g., Babena, Motithang), while officials manage illegal dumping logs, fleet tracking, and regulatory updates.
+
 ## § 03 · Problem Statement
 
 Residents currently rely on vague schedules or the sound of a "musical horn" to know when to bring their waste out.
