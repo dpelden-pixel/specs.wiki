@@ -1,0 +1,123 @@
+Feature Spec · Zero Waste Thimphu Portal · v1.0
+
+1. Introduction
+The Zero Waste Thimphu Portal (ZWTP) is the digital infrastructure designed to operationalize Bhutan's “Zero Waste 2030” mandate. By integrating real-time IoT (GPS) data with a multi-layered administrative dashboard, the project aims to eliminate logistical inefficiencies in waste collection and provide the Department of Environment and Climate Change (DECC) with high-fidelity data for national environmental auditing. The project transitions Thimphu from a “schedule-based” to a “live-monitored” urban ecosystem.
+
+2. TL;DR (Elevator Pitch)
+The ZWTP is a tri-access digital platform that provides residents with live GPS truck tracking and proximity alerts, offers Thimphu Thromde officials a command center for fleet and penalty management, and grants the DECC a data-driven monitoring dashboard for national waste analytics. By replacing the “musical horn” with real-time geospatial data, it ensures 99% collection reliability while digitizing the enforcement of the Waste Management Act and regulations.
+
+3. Problem Statement
+Residents in Thimphu currently face high "time poverty," waiting over 15 minutes on curbs due to unpredictable truck schedules, while officials lack a centralized digital ledger to track offenses.
+User Segment: 20,000+ households, 50+ Thromde staff, and DECC auditors.
+Pain: Residents miss collections; officials cannot track “hotspots” of illegal dumping; DECC lacks per-capita waste data.
+Scale: Over 20,000 households across zones such as Babesa and Taba.
+Evidence: Increasing Nu. 500 fines and “missed collection” complaints in Thromde logs.
+
+4. Goals & Scope
+Goals (Success Metrics)
+99% Alert Reliability: Residents receive notifications when a truck is within $500\text{m}$.
+Zero-Paper Enforcement: 100% of illegal dumping logs were digitized within the first month.
+Data Integrity: The DECC dashboard calculates carbon footprint and segregation rates with a 5% margin of error.
+
+5. Project Scope
+The scope encompasses the end-to-end digital lifecycle of waste in Thimphu: from the physical movement of trucks (GPS) to the legal enforcement of acts and the final analytical reporting for climate policy.
+
+6. Modules & Features
+
+A. Authentication & Account Provisioning
+The system uses a tiered verification logic to ensure data security and accountability:
+User Type
+Required Credentials
+Permission Level
+Resident
+Full Name, CID (11-digit), Phone, Residential Zone (e.g., Olakha)
+Track live trucks, view acts, and receive alerts.
+Official (Thromde)
+Name, Employee ID, Designation (e.g., Sanitary Inspector)
+Fleet management, logging fines, user management.
+Implementing Agency (DECC)
+Name, Employee ID, Division (Waste/Climate/Compliance)
+Monitoring, data research, and route optimization logs.
+
+
+B. Catalogue & Dashboard Features
+
+1. Resident Dashboard (The "Active Green" View)
+Left Sidebar: Digital Library (Waste Management Act 2009), List of Offenses/Fines, Collection Schedule.
+Center Stage: Real-time Thimphu Thromde map with moving truck icons.
+Header: Logout (top-right), “My Waste, My Responsibility” branding, and “Waste is not a problem; responsibility is the problem" slogan at the bottom of the login tab. 
+Alerts: A pop-up window showing distance (km) and estimated time of arrival (ETA).
+
+2. Official Dashboard (The "Command Center")
+Fleet Integration: Table view of all active trucks (T-001, T-002) with driver status.
+Enforcement Tool: "Log Offense" button to instantly record illegal dumping with photo upload.
+Regulation Updater: Interface to push new notifications or regulatory changes to residents.
+
+3. DECC Dashboard (The "Research & Analytics" View)
+Waste Metrics: Real-time counter of total waste generated (daily/weekly/monthly).
+Environmental Impact: Automated calculation of carbon footprint per zone and segregation rates (dry vs. Wet).
+Route Optimization: Heatmaps showing where trucks spend the most time, used for planning more efficient routes.
+
+7. Users & Personas
+
+A. Primary: Pema (Resident)
+Context: Lives in Babesa, 4th floor.
+Need: High-precision GPS. She won't descend the stairs until the truck is within 2 minutes of her building.
+
+B. Secondary: Tshewang (Official)
+Context: Thromde Sanitary Inspector.
+Need: A fast mobile UI to log a Nu. 500 fine for non-segregation while in the field.
+
+C. Tertiary: Sonam (DECC Official)
+Context: Waste Management Division Researcher.
+Need: Exportable CSV/Excel data on waste volume to present at the national climate summit.
+
+8. Functional Requirements (FR) & User Stories
+
+[FR-01] Real-Time Tracking (Resident Story)
+Story: As a Resident, I want to see the truck’s live location on the Thromde map so I can plan my morning.
+Behavior: Truck icons update via WebSocket every 10 seconds.
+NFR (Performance): Map latency must be <500 meters.
+
+[FR-02] Proximity Notification (Resident Story)
+Story: As a resident, I want a “Musical Horn” notification sound when the truck is 500 meters away.
+Behavior: System triggers a browser/app push notification based on geofencing.
+
+[FR-03] Offense Logging (Official Story)
+Story: As a Sanitary Inspector, I want to link a fine to a CID so that the enforcement is documented.
+Flow: Select Zone → Enter CID → Select Offense → Upload Image → Generate Fine ID.
+NFR (Security): All CID data must be encrypted; official CIDs must be validated against the Thromde HR database.
+
+[FR-04] Analytical Auditing (DECC Story)
+Story: As a DECC analyst, I want to see a chart of "Total Waste Generated" to measure progress toward Zero Waste 2030.
+Behavior: Aggregated database query (SQL) updates the dashboard every hour.
+
+9. Acceptance Criteria (AC)
+
+AC-01 (Map Sync): When the truck's GPS coordinates change in the database, the icon on the resident's screen must move within 1 second.
+AC-02 (Boundary Logic): A resident of "Motithang" should only see trucks assigned to the Motithang zone by default.
+AC-03 (Bilingual Support): 100% of UI strings must be toggleable between Dzongkha and English.
+
+10. UX/UI Design Language
+- Core Theme: "Bhutanese Greenery & Digital Modernity."
+Login Screen: Visual: High-definition background of a clean, green Thimphu valley.
+Text: "My Waste, My Responsibility" (Top Right).
+Sub-text: "Waste is not a problem; responsibility is the problem."
+
+- Resident UI: Soft green accents, minimalist map markers, and high-contrast text for accessibility.
+- DECC UI: Data-heavy but clean; uses charts (pie charts for segregation and line graphs for waste volume).
+
+11. Risks, Dependencies, & Out of Scope
+
+- Risks
+GPS Drift: High-rise buildings in Thimphu (e.g., Changjiji) may cause signal bounce. Mitigation: Use "Snap-to-Road" API logic.
+Network Latency: 3G/EDGE users in peripheral areas. Mitigation: SMS alert fallback for notifications.
+
+- Dependencies
+GPS Hardware: Must be installed on all municipal and contractor trucks.
+Thromde GIS Data: Need official GeoJSON files for Thimphu zone boundaries.
+
+- Out of Scope
+In-app Payment: Direct Nu. transfers (handled via external mBoB/ePay links in v1).
+Driver Chat: Direct communication between residents and drivers.
+
